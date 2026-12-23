@@ -25,7 +25,7 @@ On a Mac or Linux (x86-64) computer with git, python3 (with venv), ninja, bison,
 ./build.sh        # out/macadamia-turnip-<version>.zip
 ```
 
-The first run downloads Mesa and the Android NDK r29 (about 1 GB) into `work/`; `ANDROID_NDK=<folder>` uses an NDK r29 you already have.
+The first run downloads Mesa and the Android NDK r29 (about 1 GB) into `work/`; `NDK_R29=<folder>` uses an NDK r29 you already have.
 
 ## Changing it
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Builds out/macadamia-turnip-<version>.zip: Mesa's Turnip at MESA_COMMIT with patches/*.patch, in the format of libadrenotools.
 #   ./build.sh
-# Needs git, python3, ninja, bison, flex, pkg-config, zip and unzip. ANDROID_NDK=<folder>: an NDK r29, else it is downloaded into work/.
+# Needs git, python3, ninja, bison, flex, pkg-config, zip and unzip. NDK_R29=<folder>: an NDK r29, else it is downloaded into work/.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 root=$PWD work=$PWD/work out=$PWD/out
@@ -16,9 +16,9 @@ case $(uname -s) in
 esac
 mkdir -p "$work" "$out"
 
-ndk=${ANDROID_NDK:-$work/android-ndk-r29}
+ndk=${NDK_R29:-$work/android-ndk-r29}
 if [[ ! -d $ndk/toolchains ]]; then
-    [[ -z ${ANDROID_NDK-} ]] || { echo "build.sh: no NDK in $ndk" >&2; exit 1; }
+    [[ -z ${NDK_R29-} ]] || { echo "build.sh: no NDK in $ndk" >&2; exit 1; }
     file=$work/android-ndk-r29-$host.zip
     [[ -f $file ]] || curl -fL --retry 3 -o "$file" "https://dl.google.com/android/repository/android-ndk-r29-$host.zip"
     echo "$sha1  $file" | sum -c - >&2
