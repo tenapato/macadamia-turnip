@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Builds out/macadamia-turnip-<version>.zip: Mesa's Turnip at MESA_COMMIT with patches/*.patch, in the format of libadrenotools.
 #   ./build.sh
-# Needs git, python3, meson, ninja, bison, flex, pkg-config, zip and unzip. ANDROID_NDK=<folder>: an NDK r29, else it is downloaded into work/.
+# Needs git, python3, ninja, bison, flex, pkg-config, zip and unzip. ANDROID_NDK=<folder>: an NDK r29, else it is downloaded into work/.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 root=$PWD work=$PWD/work out=$PWD/out
@@ -36,7 +36,7 @@ git -C "$work/mesa" checkout -qf "$mesa"
 git -C "$work/mesa" clean -qfd -- src
 for p in patches/*.patch; do git -C "$work/mesa" apply --whitespace=nowarn "$root/$p"; echo "applied $p"; done
 
-[[ -x $work/venv/bin/python3 ]] || { python3 -m venv "$work/venv"; "$work/venv/bin/pip" -q install mako pyyaml packaging; }
+[[ -x $work/venv/bin/meson ]] || { python3 -m venv "$work/venv"; "$work/venv/bin/pip" -q --disable-pip-version-check install meson==1.10.0 mako pyyaml packaging; }   # Mesa needs a newer meson than most systems have
 PATH="$work/venv/bin:$PATH"
 map="'-ffile-prefix-map=$work/=', '-ffile-prefix-map=$ndk/=ndk/'"   # no folder names of this computer in the driver
 cat > "$work/cross.ini" <<INI
