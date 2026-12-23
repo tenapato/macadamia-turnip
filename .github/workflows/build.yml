@@ -1,0 +1,30 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -qy meson ninja-build bison flex pkg-config python3-venv zip unzip
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macadamia-turnip
+          path: out/*.zip
+      - name: release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(cat VERSION)
+          [ "$GITHUB_REF_NAME" = "v$v" ]
+          awk -v v="$v" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          (cd out && sha256sum *.zip > SHA256SUMS)
+          gh release create "v$v" out/*.zip out/SHA256SUMS --title "Macadamia Turnip $v" --notes-file notes.md
