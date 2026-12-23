@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -qy ninja-build bison flex pkg-config python3-venv zip unzip
+      - run: sudo apt-get update -q && sudo apt-get install -qy ninja-build bison flex glslang-tools pkg-config python3-venv zip unzip
       - run: ./build.sh
       - uses: actions/upload-artifact@v4
         with:

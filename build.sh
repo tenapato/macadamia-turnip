@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Builds out/macadamia-turnip-<version>.zip: Mesa's Turnip at MESA_COMMIT with patches/*.patch, in the format of libadrenotools.
 #   ./build.sh
-# Needs git, python3, ninja, bison, flex, pkg-config, zip and unzip. NDK_R29=<folder>: an NDK r29, else it is downloaded into work/.
+# Needs git, python3, ninja, bison, flex, glslang, pkg-config, zip and unzip. NDK_R29=<folder>: an NDK r29, else it is downloaded into work/.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 root=$PWD work=$PWD/work out=$PWD/out

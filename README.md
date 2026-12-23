@@ -19,7 +19,7 @@ Download `macadamia-turnip-<version>.zip` from the [releases](../../releases) an
 
 ## Build
 
-On a Mac or Linux (x86-64) computer with git, python3 (with venv), ninja, bison, flex, pkg-config, zip and unzip:
+On a Mac or Linux (x86-64) computer with git, python3 (with venv), ninja, bison, flex, glslang, pkg-config, zip and unzip:
 
 ```sh
 ./build.sh        # out/macadamia-turnip-<version>.zip
